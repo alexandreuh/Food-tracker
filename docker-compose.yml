@@ -1,0 +1,14 @@
+services:
+  food-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - QUARKUS_PROFILE=prod
+    volumes:
+      - foodtracker-data:/work/data
+
+volumes:
+  foodtracker-data:
